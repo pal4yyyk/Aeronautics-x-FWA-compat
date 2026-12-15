@@ -1,0 +1,54 @@
+plugins {
+    id("java")
+    id("idea")
+    id("eclipse")
+    id("net.neoforged.moddev") version "2.0.141"
+}
+
+group = "dev.aeronauticsfwa"
+version = "${project.mod_version}+1.21.1-neoforge"
+base.archivesName = "aeronautics-fwa-compat"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        minecraftVersion = project.minecraft_version
+        mappingsVersion = project.parchment_version
+    }
+
+    mods {
+        "aeronauticsfwa" {
+            sourceSet(sourceSets.main)
+        }
+    }
+
+    runs {
+        client {
+            client()
+        }
+    }
+}
+
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+}
+
+dependencies {
+    // The exact mod jars from the target instance. Compile-only: they are
+    // provided by the game at runtime.
+    compileOnly(files("libs/fwa.jar"))
+    compileOnly(files("libs/sable.jar"))
+    compileOnly(files("libs/sable-companion.jar"))
+
+    // Mixin annotations only; NeoForge supplies Mixin at runtime.
+    compileOnly("net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}

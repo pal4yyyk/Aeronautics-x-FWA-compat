@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "aeronauticsfwa"
+version = "1.0.0"
+displayName = "Aeronautics x FWA compat"
+authors = "Pal4yyyk"
+description = '''
+Adds Fancy World Animations support for blocks placed on Create: Aeronautics / Sable physics contraptions.
+'''
+
+[[mixins]]
+config = "aeronauticsfwa.mixins.json"
+
+[[dependencies.aeronauticsfwa]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.219,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.aeronauticsfwa]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.aeronauticsfwa]]
+modId = "fwa"
+type = "required"
+versionRange = "[1.3.10,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.aeronauticsfwa]]
+modId = "sable"
+type = "required"
+versionRange = "[2.0.0,)"
+ordering = "AFTER"
+side = "CLIENT"
